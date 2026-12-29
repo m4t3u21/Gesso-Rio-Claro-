@@ -46,12 +46,14 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer;border-radius:14px;
     background:linear-gradient(180deg,#27a756 0%,var(--verde) 55%,#1a8a43 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 16px -10px rgba(11,77,36,.45);
-    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+    transition:transform .08s ease,box-shadow .08s ease,filter .08s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
   .btn svg{flex:none}
   .btn:hover{transform:translateY(-1px);filter:brightness(1.04);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 20px -11px rgba(11,77,36,.5)}
-  .btn:active{transform:translateY(1px);filter:brightness(.98);
+  .btn:active,.btn.tocado{transform:translateY(1px) scale(.985);filter:brightness(.96);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px -7px rgba(11,77,36,.45)}
+  .servico-link,.flutuante-zap,.flutuante-insta{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .servico-link.tocado,.flutuante-zap.tocado,.flutuante-insta.tocado{transform:scale(.97);filter:brightness(.96)}
   .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #7fb2dd;outline-offset:3px}
   .btn-grande{font-size:17.5px;padding:17px 28px;min-height:60px;border-radius:15px}
   .btn-medio{font-size:15px;padding:11px 20px;min-height:46px}
@@ -203,6 +205,9 @@
     box-shadow:inset 0 2px 5px rgba(10,37,64,.07);transition:border-color .18s ease,box-shadow .18s ease}
   .campo textarea{min-height:92px;resize:vertical}
   .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--marinho-claro);box-shadow:inset 0 2px 5px rgba(10,37,64,.05),0 0 0 4px rgba(18,58,92,.14)}
+  .campo .erro-msg{display:none;margin-top:7px;font-size:14px;font-weight:600;color:#b42318}
+  .campo.invalido input,.campo.invalido select{border-color:#d92d20;box-shadow:0 0 0 4px rgba(217,45,32,.13)}
+  .campo.invalido .erro-msg{display:block}
   .cartao-form .btn{width:100%}
   .painel{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:26px;color:var(--texto);
     background:#e8eff4;border:1px solid #d7e2ec}
@@ -515,10 +520,11 @@
   <div class="wrap">
     <h2>Conte o que você precisa</h2>
     <div class="grade">
-      <form class="cartao-form" id="formPedido">
+      <form class="cartao-form" id="formPedido" novalidate>
         <div class="campo">
           <label for="nome">Seu nome</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" aria-required="true" aria-describedby="erro-nome">
+          <p class="erro-msg" id="erro-nome" role="alert">Conta seu nome pra gente te chamar direito.</p>
         </div>
         <div class="campo">
           <label for="cidade">Cidade e bairro</label>
@@ -526,7 +532,7 @@
         </div>
         <div class="campo">
           <label for="servico">Serviço</label>
-          <select id="servico" name="servico">
+          <select id="servico" name="servico" aria-required="true" aria-describedby="erro-servico">
             <option value="">Escolha o serviço</option>
             <option>Forro de drywall</option>
             <option>Divisória para loja</option>
@@ -536,6 +542,7 @@
             <option>Reparo de trinca e forro</option>
             <option>Outro</option>
           </select>
+          <p class="erro-msg" id="erro-servico" role="alert">Escolhe o serviço que você precisa.</p>
         </div>
         <div class="campo">
           <label for="detalhes">Medidas ou descrição</label>
@@ -623,13 +630,43 @@
       ev.preventDefault();
       var select = document.getElementById("servico");
       select.value = link.getAttribute("data-servico");
+      marcarCampo(select, true);
       document.getElementById("pedido").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  // Validação na hora, no próprio campo, sem travar o formulário
+  function marcarCampo(campo, valido){
+    campo.closest(".campo").classList.toggle("invalido", !valido);
+    campo.setAttribute("aria-invalid", valido ? "false" : "true");
+    return valido;
+  }
+  function validarNome(){ return marcarCampo(document.getElementById("nome"), document.getElementById("nome").value.trim().length > 0); }
+  function validarServico(){ return marcarCampo(document.getElementById("servico"), document.getElementById("servico").value !== ""); }
+  var campoNome = document.getElementById("nome");
+  var campoServico = document.getElementById("servico");
+  campoNome.addEventListener("blur", validarNome);
+  campoNome.addEventListener("input", function(){ if (campoNome.closest(".campo").classList.contains("invalido")) validarNome(); });
+  campoServico.addEventListener("blur", validarServico);
+  campoServico.addEventListener("change", validarServico);
+
+  // Botões reagem no instante do toque, antes do clique completar
+  document.querySelectorAll(".btn,.servico-link,.flutuante-zap,.flutuante-insta").forEach(function(el){
+    el.addEventListener("pointerdown", function(){ el.classList.add("tocado"); }, {passive:true});
+    ["pointerup","pointercancel","pointerleave"].forEach(function(tipo){
+      el.addEventListener(tipo, function(){ el.classList.remove("tocado"); }, {passive:true});
     });
   });
 
   // Formulário: monta a mensagem pronta e abre o WhatsApp
   document.getElementById("formPedido").addEventListener("submit", function(ev){
     ev.preventDefault();
+    var nomeOk = validarNome();
+    var servicoOk = validarServico();
+    if (!nomeOk || !servicoOk) {
+      (!nomeOk ? campoNome : campoServico).focus();
+      return;
+    }
     var nome = document.getElementById("nome").value.trim();
     var cidade = document.getElementById("cidade").value.trim();
     var servico = document.getElementById("servico").value;

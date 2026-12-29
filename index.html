@@ -611,7 +611,8 @@
   }, {passive:true});
   atualizarTopo();
 
-  var mensagemPadrao = "Olá! Quero pedir uma avaliação de gesso/drywall.";
+  var mensagemPadrao = "*Pedido de avaliação — Gesso - Rio Claro*\n\n" +
+    "Olá! Quero pedir uma avaliação de gesso/drywall.";
   document.querySelectorAll(".zap-link").forEach(function(a){
     a.href = linkWhats(mensagemPadrao);
   });
@@ -633,12 +634,19 @@
     var cidade = document.getElementById("cidade").value.trim();
     var servico = document.getElementById("servico").value;
     var detalhes = document.getElementById("detalhes").value.trim();
-    var linhas = ["Olá! Quero pedir uma avaliação de gesso/drywall."];
-    if (nome) linhas.push("Nome: " + nome);
-    if (servico) linhas.push("Serviço: " + servico);
-    if (cidade) linhas.push("Cidade/bairro: " + cidade);
-    if (detalhes) linhas.push("Detalhes: " + detalhes);
-    window.open(linkWhats(linhas.join("\n")), "_blank", "noopener");
+    // Remove marcadores de formatação do WhatsApp do texto digitado,
+    // para o negrito dos rótulos não quebrar
+    function limpar(texto){ return texto.replace(/[*_~`]/g, ""); }
+    var dados = [];
+    if (nome) dados.push("*Nome:* " + limpar(nome));
+    if (servico) dados.push("*Serviço:* " + limpar(servico));
+    if (cidade) dados.push("*Cidade/bairro:* " + limpar(cidade));
+    if (detalhes) dados.push("*Detalhes:* " + limpar(detalhes));
+    var mensagem = "*Pedido de avaliação — Gesso - Rio Claro*\n\n" +
+      "Olá! Quero pedir uma avaliação de gesso/drywall.";
+    if (dados.length) mensagem += "\n\n" + dados.join("\n");
+    mensagem += "\n\nObrigado!";
+    window.open(linkWhats(mensagem), "_blank", "noopener");
   });
 
   // Antes/depois arrastável

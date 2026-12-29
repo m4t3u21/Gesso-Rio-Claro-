@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --marinho:#0a2540;
@@ -36,22 +36,22 @@
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5;font-size:17px;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.14;color:var(--marinho);letter-spacing:-.01em}
+  h1,h2,h3{font-family:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.12;color:var(--marinho);letter-spacing:-.025em}
   section{padding:46px 0}
   h2{font-size:clamp(25px,4.5vw,35px);font-weight:800;margin-bottom:22px;color:var(--marinho)}
   .atalhos h2::before,.servicos h2::before,.passos h2::before,.valores h2::before,.pedido h2::before{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--verde);margin-bottom:12px}
   .selo{position:absolute;left:8px;bottom:8px;background:rgba(7,28,51,.72);color:#dbe7f1;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;pointer-events:none}
 
   /* Botões vivos, meio 3D */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Archivo",system-ui,sans-serif;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer;border-radius:14px;
-    background:linear-gradient(180deg,#2cb35c 0%,var(--verde) 45%,var(--verde-escuro) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 4px 0 var(--verde-sombra),0 12px 20px -8px rgba(11,77,36,.55);
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Sora",system-ui,sans-serif;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer;border-radius:14px;
+    background:linear-gradient(180deg,#27a756 0%,var(--verde) 55%,#1a8a43 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 16px -10px rgba(11,77,36,.45);
     transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
   .btn svg{flex:none}
-  .btn:hover{transform:translateY(-2px);filter:brightness(1.05);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.14),0 6px 0 var(--verde-sombra),0 18px 26px -8px rgba(11,77,36,.6)}
-  .btn:active{transform:translateY(2px);filter:brightness(.98);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 2px 6px rgba(0,0,0,.18),0 1px 0 var(--verde-sombra),0 6px 12px -6px rgba(11,77,36,.5)}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.04);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 20px -11px rgba(11,77,36,.5)}
+  .btn:active{transform:translateY(1px);filter:brightness(.98);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px -7px rgba(11,77,36,.45)}
   .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #7fb2dd;outline-offset:3px}
   .btn-grande{font-size:17px;padding:16px 26px;min-height:58px}
   .btn-medio{font-size:15px;padding:11px 20px;min-height:46px}
@@ -71,7 +71,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .marca{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff}
   .marca img{width:66px;height:66px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-  .marca strong{font-family:"Archivo",system-ui,sans-serif;font-size:20px;font-weight:800;display:block;line-height:1.15;letter-spacing:.01em}
+  .marca strong{font-family:"Sora",system-ui,sans-serif;font-size:20px;font-weight:800;display:block;line-height:1.15;letter-spacing:.01em}
   .marca .sub-marca{font-size:13.5px;color:#b9d2e6;white-space:nowrap}
 
   /* Abertura */
@@ -97,18 +97,18 @@
     transition:background .18s ease,border-top-color .18s ease}
   .atalho:hover{background:#f7faf8;border-top-color:var(--verde)}
   .atalho:active{background:#eef3f0;border-top-color:var(--verde-escuro)}
-  .atalho strong{font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);display:block;line-height:1.25}
+  .atalho strong{font-family:"Sora",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);display:block;line-height:1.25}
   .atalho .seta{position:absolute;right:4px;top:14px;color:var(--cinza);font-weight:700;transition:transform .18s ease,color .18s ease}
   .atalho:hover .seta,.atalho:active .seta{transform:translateX(4px);color:var(--verde-escuro)}
 
   /* Serviços */
-  .servicos .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .servicos .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
   .servico{background:transparent}
   .servico .foto{position:relative;overflow:hidden;border-radius:10px}
   .servico .foto img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .35s ease}
   .servico:hover .foto img{transform:scale(1.04)}
-  .servico .texto{padding:12px 2px 0}
-  .servico h3{font-size:17.5px;font-weight:700;margin-bottom:4px}
+  .servico .texto{padding:14px 2px 0}
+  .servico h3{font-size:17.5px;font-weight:700;line-height:1.3;margin-bottom:4px}
   .servico p{font-size:14.5px;color:var(--cinza);line-height:1.45}
   .servico h3:last-child{margin-bottom:0}
 
@@ -124,7 +124,7 @@
   .comparador{position:relative;max-width:860px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 26px 46px -22px rgba(0,0,0,.65)}
   .comparador img{width:100%;aspect-ratio:3/2;object-fit:cover;user-select:none;-webkit-user-drag:none}
   .comparador .depois{position:absolute;inset:0}
-  .comparador .rotulo{position:absolute;top:14px;background:rgba(7,28,51,.8);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:8px;box-shadow:0 4px 10px -4px rgba(0,0,0,.6)}
+  .comparador .rotulo{position:absolute;top:14px;background:rgba(7,28,51,.8);color:#fff;font-family:"Sora",system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:8px;box-shadow:0 4px 10px -4px rgba(0,0,0,.6)}
   .comparador .rotulo.antes{left:14px}
   .comparador .rotulo.depois-r{right:14px}
   .comparador .linha-divisoria{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(7,28,51,.25),0 0 18px rgba(0,0,0,.45);transform:translateX(-50%);pointer-events:none}
@@ -142,48 +142,46 @@
   .passos .grade::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:1px;background:#c3d2de}
   .passo{position:relative;padding:0 18px 0 0}
   .passo .numero{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:13px;
-    font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:800;color:#fff;
-    background:linear-gradient(180deg,#2cb35c 0%,var(--verde) 50%,var(--verde-escuro) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 3px 0 var(--verde-sombra),0 8px 14px -6px rgba(11,77,36,.5)}
+    font-family:"Sora",system-ui,sans-serif;font-size:16px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#27a756 0%,var(--verde) 60%,#1a8a43 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 10px -6px rgba(11,77,36,.4)}
   .passo h3{font-size:18px;font-weight:700}
 
   /* Valores */
   .valores{background:#f7faf8;padding:40px 0}
   .tabela-valores{width:100%;max-width:780px;border-collapse:collapse}
   .tabela-valores th,.tabela-valores td{text-align:left;padding:16px 10px;border-bottom:1px solid #d5ded9;vertical-align:top}
-  .tabela-valores th{font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);font-weight:700;width:auto}
+  .tabela-valores th{font-family:"Sora",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);font-weight:700;width:auto}
   .tabela-valores th span{display:block;font-family:system-ui,sans-serif;font-size:14px;font-weight:400;color:var(--cinza);margin-top:3px}
-   .tabela-valores td.preco{width:1%;padding-left:36px;text-align:right;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(21px,3.4vw,27px);font-weight:800;color:var(--verde-escuro);white-space:nowrap}
+   .tabela-valores td.preco{width:1%;padding-left:36px;text-align:right;font-family:"Sora",system-ui,sans-serif;font-size:clamp(21px,3.4vw,27px);font-weight:800;color:var(--verde-escuro);white-space:nowrap}
   .tabela-valores td.preco small{font-size:14px;font-weight:700}
   .tabela-valores td.preco .exemplo{display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:400;color:var(--cinza);margin-top:4px}
   .valores .nota{margin-top:14px;color:var(--cinza);font-size:14.5px}
 
   /* Formulário */
   .pedido{background:#fff}
-  .pedido .grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch}
+  .pedido .grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
   .cartao-form{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:26px;box-shadow:var(--sombra-card)}
   .campo{margin-bottom:16px}
-  .campo label{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:14.5px;color:var(--marinho);margin-bottom:7px}
+  .campo label{display:block;font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:14.5px;color:var(--marinho);margin-bottom:7px}
   .campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--texto);background:#fbfcfb;border:1.5px solid #cfdcd4;border-radius:12px;padding:13px 14px;min-height:52px;
     box-shadow:inset 0 2px 5px rgba(10,37,64,.07);transition:border-color .18s ease,box-shadow .18s ease}
   .campo textarea{min-height:92px;resize:vertical}
   .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--marinho-claro);box-shadow:inset 0 2px 5px rgba(10,37,64,.05),0 0 0 4px rgba(18,58,92,.14)}
   .cartao-form .btn{width:100%}
-  .painel{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:26px;color:#fff;
-    background:linear-gradient(160deg,var(--marinho-claro),var(--marinho-fundo))}
+  .painel{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:26px;color:var(--texto);
+    background:#e8eff4;border:1px solid #d7e2ec}
   .painel>*{position:relative}
-  .painel h3{color:#fff;font-size:21px;font-weight:800;margin-bottom:8px}
-  .painel ul{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:26px;flex:1;padding:18px 0}
-  .painel li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#eaf2f8}
-  .painel .rodape-painel{margin-top:6px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:#9fc0da;font-size:13.5px;line-height:1.55}
-  .painel .check{flex:none;color:#9fc0da;margin-top:3px}
+  .painel h3{color:var(--marinho);font-size:21px;font-weight:800;margin-bottom:8px}
+  .painel ul{list-style:none;display:flex;flex-direction:column;justify-content:flex-start;gap:22px;flex:1;padding:14px 0 0}
+  .painel li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#2c4252}
+  .painel .check{flex:none;color:var(--verde-escuro);margin-top:3px}
 
   /* Rodapé */
   footer{padding:40px 0 44px}
   footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}
   footer .marca img{width:78px;height:78px}
-  footer .cidades-linha{color:#b9d2e6;font-size:14.5px;margin-top:6px}
-  footer .servicos-linha{color:#8fb0ca;font-size:13.5px;margin-top:3px}
+  footer .cidades-linha{color:#b9d2e6;font-size:14.5px;margin-top:10px}
   /* Instagram */
   .insta-link{display:inline-flex;align-items:center;justify-content:center;flex:none;width:58px;height:58px;text-decoration:none;background:none;
     transition:transform .18s ease,filter .18s ease}
@@ -200,14 +198,14 @@
     transition:opacity .25s ease,transform .25s ease}
   .flutuantes.oculto{opacity:0;pointer-events:none;transform:translateY(12px)}
   .flutuante-zap{display:inline-flex;align-items:center;justify-content:center;flex:none;width:56px;height:56px;border-radius:17px;text-decoration:none;color:#fff;
-    background:linear-gradient(180deg,#35c759 0%,#22b14c 45%,#14913c 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16),0 4px 0 #0b6b2a,0 14px 24px -8px rgba(0,0,0,.5);
+    background:linear-gradient(180deg,#2cb35c 0%,#1fa34a 55%,#178a3e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px rgba(11,77,36,.55);
     transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
   .flutuante-zap svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-  .flutuante-zap:hover{transform:translateY(-2px);filter:brightness(1.06);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.16),0 6px 0 #0b6b2a,0 20px 28px -8px rgba(0,0,0,.55)}
-  .flutuante-zap:active{transform:translateY(2px);filter:brightness(.97);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 3px 7px rgba(0,0,0,.22),0 1px 0 #0b6b2a,0 8px 14px -6px rgba(0,0,0,.45)}
+  .flutuante-zap:hover{transform:translateY(-1px);filter:brightness(1.05);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 13px 24px -11px rgba(11,77,36,.6)}
+  .flutuante-zap:active{transform:translateY(1px);filter:brightness(.97);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 13px -8px rgba(11,77,36,.5)}
   .flutuante-zap:focus-visible{outline:3px solid #7fb2dd;outline-offset:3px}
   .flutuante-insta{display:inline-flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:50%;text-decoration:none;
     background:rgba(7,28,51,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 rgba(0,0,0,.35),0 12px 22px -8px rgba(0,0,0,.5);
@@ -225,18 +223,16 @@
     .abertura h1{order:1;font-size:29px;line-height:1.18;margin-bottom:16px}
     .foto-hero{order:2;margin-bottom:16px;width:100%;min-width:0}
     .foto-hero img{aspect-ratio:16/10}
-    .abertura p{order:3;margin-bottom:12px;font-size:16.5px}
-    .abertura .cidades{order:4;flex-wrap:wrap;justify-content:flex-start;gap:4px 8px;width:100%;max-width:302px;margin-bottom:20px;font-size:13px;line-height:1.5}
-    .abertura .cidades span+span::before{margin-right:6px}
-    .abertura .cidades span:nth-child(3)::before{content:none;margin-right:0}
+    .abertura p{order:3;align-self:flex-start;margin-bottom:12px;font-size:16.5px}
+    .abertura .cidades{order:4;width:100%;margin-bottom:20px;font-size:14px;line-height:1.5}
     .acoes{order:5}
     .anos{font-size:12.5px;letter-spacing:-.01em;max-width:100%;white-space:normal;line-height:1.45}
     .atalhos .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
     .atalho{padding:12px 22px 10px 2px}
     .atalho strong{font-size:15px}
-    .servicos .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-    .servico .texto{padding:10px 2px 0}
-    .servico h3{font-size:15px}
+    .servicos .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 16px}
+    .servico .texto{padding:12px 2px 0}
+    .servico h3{font-size:15.5px}
     .servico p{font-size:13px}
     .servico.cta-servico{grid-column:span 2}
     .servico.cta-servico .texto{padding:18px 16px;flex-direction:column;align-items:flex-start;gap:12px}
@@ -326,7 +322,7 @@
         <div class="texto-hero">
           <h1>Gesso e drywall para sua casa ou loja</h1>
           <p>Avaliação e orçamento pelo WhatsApp.</p>
-<p class="cidades"><span>Rio Claro e Lídice</span><span>Angra dos Reis</span><span>Volta Redonda</span><span>Barra Mansa</span></p>
+<p class="cidades"><span>Rio Claro e região</span></p>
           <div class="acoes">
             <a class="btn btn-grande zap-link" id="btnAbertura" href="#" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
@@ -509,7 +505,6 @@
           <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Orçamento após a avaliação.</li>
           <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Acabamento conferido.</li>
         </ul>
-        <p class="rodape-painel">Rio Claro e Lídice · Angra dos Reis · Volta Redonda · Barra Mansa</p>
       </aside>
     </div>
   </div>
@@ -520,10 +515,9 @@
     <div>
       <a class="marca" href="#inicio" aria-label="Gesso - Rio Claro, voltar ao início">
         <img src="data:image/png;base64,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" alt="Logo Gesso - Rio Claro">
-        <span><strong>Gesso - Rio Claro</strong><span class="sub-marca">Forro · Divisória · Sanca</span></span>
+        <span><strong>Gesso - Rio Claro</strong></span>
       </a>
-      <p class="cidades-linha">Rio Claro e Lídice · Angra dos Reis · Volta Redonda · Barra Mansa</p>
-      <p class="servicos-linha">Forro, divisória, sanca, parede 3D, guarda-roupa de gesso e reparos.</p>
+      <p class="cidades-linha">Rio Claro e região</p>
     </div>
     <div class="acoes-rodape">
       <a class="btn btn-grande zap-link" href="#" target="_blank" rel="noopener">
@@ -609,6 +603,8 @@
     flutuante.classList.toggle("oculto", visiveis.size > 0);
   }, {threshold: 0.12});
   observador.observe(document.getElementById("btnAbertura"));
+  observador.observe(document.querySelector(".cta-servico"));
+  observador.observe(document.querySelector(".valores"));
   observador.observe(document.getElementById("pedido"));
   observador.observe(document.querySelector("footer"));
 </script>

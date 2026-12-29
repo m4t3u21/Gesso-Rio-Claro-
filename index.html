@@ -33,7 +33,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5;font-size:17px;-webkit-tap-highlight-color:transparent}
+  body{padding-top:91px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5;font-size:17px;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   h1,h2,h3{font-family:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.12;color:var(--marinho);letter-spacing:-.025em}
@@ -81,8 +81,9 @@
     -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);
     mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
   header.fundo-marinho .abertura{position:relative;z-index:1}
-  /* Topo fixo: acompanha a rolagem, compacta ao rolar */
-  .topo{position:sticky;top:0;z-index:60;padding:14px 0 13px;color:#fff;
+  /* Topo fixo fora do fluxo (espaço reservado no body): compactar não
+     empurra o conteúdo nem faz a rolagem oscilar no limiar */
+  .topo{position:fixed;top:0;left:0;right:0;z-index:60;padding:14px 0 13px;color:#fff;
     background:
       radial-gradient(720px 220px at 88% -60%,rgba(31,111,183,.35),transparent 65%),
       linear-gradient(180deg,#0c2b4a 0%,var(--marinho) 100%);
@@ -257,6 +258,7 @@
   .flutuante-insta:focus-visible{outline:3px solid #feda75;outline-offset:3px}
 
   @media (max-width:820px){
+    body{padding-top:85px}
     section{padding:38px 0}
     .abertura{padding:38px 0 48px}
     .abertura .grade{display:flex;flex-direction:column;gap:0}
@@ -307,6 +309,7 @@
     footer{padding-bottom:56px}
   }
   @media (max-width:520px){
+    body{padding-top:71px}
     .so-desktop{display:none}
     .marca strong{white-space:nowrap;font-size:15.5px}
     .marca{gap:8px}
@@ -332,6 +335,7 @@
     .topo .btn{display:none}
   }
   @media (max-width:340px){
+    body{padding-top:67px}
     .wrap{padding:0 14px}
     .marca{gap:8px;min-width:0}
     .marca img{width:44px;height:44px}
@@ -608,7 +612,13 @@
   var topoFixo = document.getElementById("topoFixo");
   var rolagemPendente = false;
   function atualizarTopo(){
-    topoFixo.classList.toggle("rolou", window.scrollY > 24);
+    // Histerese: compacta ao passar de 24px, só volta ao tamanho cheio
+    // perto do início, para não piscar parado no limiar
+    if (topoFixo.classList.contains("rolou")) {
+      if (window.scrollY <= 8) topoFixo.classList.remove("rolou");
+    } else if (window.scrollY > 24) {
+      topoFixo.classList.add("rolou");
+    }
     rolagemPendente = false;
   }
   window.addEventListener("scroll", function(){

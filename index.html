@@ -31,7 +31,8 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   h1,h2,h3{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.14;color:var(--marinho);letter-spacing:-.01em}
   section{padding:54px 0}
-  h2{font-size:clamp(25px,4.5vw,35px);font-weight:800;margin-bottom:26px}
+  h2{font-size:clamp(25px,4.5vw,35px);font-weight:800;margin-bottom:26px;color:var(--marinho)}
+  .atalhos h2::before,.servicos h2::before,.passos h2::before,.valores h2::before,.pedido h2::before{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--verde);margin-bottom:12px}
   .selo{position:absolute;left:8px;bottom:8px;background:rgba(7,28,51,.72);color:#dbe7f1;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:4px;pointer-events:none}
 
   /* Botões vivos, meio 3D */
@@ -86,13 +87,13 @@
   .atalhos{background:#fff;padding:40px 0 8px}
   .atalhos .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
   .atalho{position:relative;text-align:left;font:inherit;cursor:pointer;background:#fff;border:0;border-top:2px solid var(--marinho);border-radius:0;padding:14px 26px 12px 2px;
-    transition:background .18s ease}
-  .atalho:hover{background:#f7faf8}
-  .atalho:active{background:#eef3f0}
+    transition:background .18s ease,border-top-color .18s ease}
+  .atalho:hover{background:#f7faf8;border-top-color:var(--verde)}
+  .atalho:active{background:#eef3f0;border-top-color:var(--verde-escuro)}
   .atalho strong{font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);display:block;line-height:1.25;margin-bottom:5px}
   .atalho span{font-size:14px;color:var(--cinza);display:block;line-height:1.4}
-  .atalho .seta{position:absolute;right:4px;top:14px;color:var(--cinza);font-weight:700;transition:transform .18s ease}
-  .atalho:hover .seta{transform:translateX(4px)}
+  .atalho .seta{position:absolute;right:4px;top:14px;color:var(--cinza);font-weight:700;transition:transform .18s ease,color .18s ease}
+  .atalho:hover .seta,.atalho:active .seta{transform:translateX(4px);color:var(--verde-escuro)}
 
   /* Serviços */
   .servicos .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -131,22 +132,24 @@
   .comparador input[type=range]:focus-visible{outline:3px solid #7fb2dd;outline-offset:-3px;opacity:1}
 
   /* Como funciona */
-  .passos{background:#fff;padding:46px 0}
+  .passos{background:#e8eff4;padding:46px 0}
   .passos .grade{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .passos .grade::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:1px;background:var(--linha)}
+  .passos .grade::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:1px;background:#c3d2de}
   .passo{position:relative;padding:0 18px 0 0}
   .passo .numero{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:13px;
-    font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:800;color:#fff;background:var(--marinho)}
+    font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#2cb35c 0%,var(--verde) 50%,var(--verde-escuro) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 3px 0 var(--verde-sombra),0 8px 14px -6px rgba(11,77,36,.5)}
   .passo h3{font-size:18px;font-weight:700;margin-bottom:5px}
   .passo p{font-size:15px;color:var(--cinza)}
 
   /* Valores */
-  .valores{background:var(--fundo);padding:46px 0}
+  .valores{background:#f7faf8;padding:46px 0}
   .tabela-valores{width:100%;max-width:780px;border-collapse:collapse}
   .tabela-valores th,.tabela-valores td{text-align:left;padding:16px 10px;border-bottom:1px solid #d5ded9;vertical-align:top}
   .tabela-valores th{font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;color:var(--marinho);font-weight:700;width:auto}
   .tabela-valores th span{display:block;font-family:system-ui,sans-serif;font-size:14px;font-weight:400;color:var(--cinza);margin-top:3px}
-   .tabela-valores td.preco{width:1%;padding-left:36px;text-align:right;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(21px,3.4vw,27px);font-weight:800;color:var(--marinho);white-space:nowrap}
+   .tabela-valores td.preco{width:1%;padding-left:36px;text-align:right;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(21px,3.4vw,27px);font-weight:800;color:var(--verde-escuro);white-space:nowrap}
   .tabela-valores td.preco small{font-size:14px;font-weight:700}
   .tabela-valores td.preco .exemplo{display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:400;color:var(--cinza);margin-top:4px}
   .valores .nota{margin-top:14px;color:var(--cinza);font-size:14.5px}
